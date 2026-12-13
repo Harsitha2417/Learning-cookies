@@ -11,6 +11,7 @@ router.get("/:id",(req,res) => {
     res.send("GET for users id");
 });
 
+
 //POST
 router.post("/",(req,res) => {
     res.send("POST for user ");

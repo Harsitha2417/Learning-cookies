@@ -1,10 +1,21 @@
 const express = require("express");
 const app = express();
 const users = require("./routes/user.js");
+const cookieParser = require("cookie-parser");
+
+app.use(cookieParser());
+
+app.get("/getcookies",(req,res) =>{
+    res.cookie("greet" ,"hello");
+    res.cookie("name","Hars");
+    res.send("Sent u cookies");
+})
 
 app.get("/",(req,res) => {
+    console.dir(req.cookies);
     res.send("i i am root")
 });
+
 
 app.use("/users",users);
 
