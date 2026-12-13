@@ -3,7 +3,17 @@ const app = express();
 const users = require("./routes/user.js");
 const cookieParser = require("cookie-parser");
 
-app.use(cookieParser());
+app.use(cookieParser("secretcode"));
+
+app.get("/getsignedcookie",(req,res) => {
+    res.cookie("color","red",{signed:true});
+    res.send("done!");
+});
+
+app.get("/verify",(req,res) => {
+    console.log(req.signedCookies);
+    res.send("verified");
+});
 
 app.get("/getcookies",(req,res) =>{
     res.cookie("greet" ,"hello");
