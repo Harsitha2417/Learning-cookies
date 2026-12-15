@@ -17,16 +17,30 @@ const sessionOptions = {
 app.use(session(sessionOptions));
 app.use(flash());
 
+app.use((req,res,next) => {
+    res.locals.successMsg = req.flash("success");
+    res.locals.errorMsg = req.flash("error");
+    next();
+})
+
+
 app.get("/register",(req,res) => {
     let {name ="anonymous"} = req.query;
     req.session.name = name;
-    req.flash("success","User registered successfully");
+    if(name == "anonymous")
+    {
+        req.flash("error","User not registered");
+    }
+    else
+    {
+        req.flash("success","User registered successfully");
+    }
     res.redirect("/hello");
 });
 
 app.get("/hello",(req,res) => {
     // res.send(`hello,${req.session.name}`);
-    res.render("page.ejs",{name : req.session.name , msg : req.flash("success")});
+    res.render("page.ejs",{name : req.session.name,msg:req.flash("success")});
 });
 
 // app.get("/reqcount",(req,res) => {
